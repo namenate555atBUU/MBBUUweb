@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="c09db268-1a48-4443-9430-458ed5f1b618"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="2c70094a-51ff-4bf6-8df3-6814c79d0b38"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -688,6 +688,9 @@
             <button onClick="{{ tt.go }}" class="{{ tt.cls }}" style="font-size: 14.5px; padding: 8px 18px; min-height: 40px; border-radius: 999px">{{ tt.label }}</button>
           </sc-for>
           <a href="{{ examPdf }}" onClick="{{ openExamPdf }}" target="_blank" class="btn btn-ghost" style="font-size: 15px; margin-left: auto">{{ L.openPdf }}</a>
+          <sc-if value="{{ hasExamDetail }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ examDetailPdf }}" onClick="{{ openExamDetailPdf }}" target="_blank" class="btn btn-ghost" style="font-size: 15px">{{ examDetailLabel }}</a>
+          </sc-if>
         </div>
 
         <sc-for list="{{ examTables }}" as="ex" hint-placeholder-count="2">
@@ -885,7 +888,7 @@
               <p style="font-size: 17.5px; font-weight: 600">ตารางสอบรวม ภาคต้น 2569</p>
               <p style="font-size: 14px; color: var(--color-neutral-700)">PDF · ข้อมูล ณ 21 พ.ย. 2569</p>
             </div>
-            <a href="uploads/exam-schedule-2-69-draft.pdf" target="_blank" class="btn btn-primary" style="font-size: 14.5px; padding: 10px 20px; min-height: 44px">เปิด</a>
+            <a href="uploads/exam-schedule-2-69.pdf" target="_blank" class="btn btn-primary" style="font-size: 14.5px; padding: 10px 20px; min-height: 44px">เปิด</a>
           </article>
           <article class="card elev-sm" style="padding: 18px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center">
             <div style="min-width: 0">
@@ -1410,7 +1413,7 @@ class Component extends DCLogic {
   DATA = {
     term: { th: 'ภาคต้น ปีการศึกษา 2569', en: 'Semester 1 / 2026' },
     term2: { th: 'ภาคปลาย ปีการศึกษา 2569', en: 'Semester 2 / 2026' },
-    updated: { th: 'ภาคปลาย 2/2569: ตารางสอน ณ ตุลาคม 2569 · ร่างตารางสอบ ณ 26 ตุลาคม 2569', en: 'Semester 2/2026: teaching schedule as of Oct 2026 · draft exams as of 26 Oct 2026' },
+    updated: { th: 'ภาคปลาย 2/2569: ตารางสอน ณ ตุลาคม 2569 · ตารางสอบ ณ 15 ธันวาคม 2569', en: 'Semester 2/2026: teaching schedule as of Oct 2026 · exams as of 15 Dec 2026' },
     reminderDays: 7,
 
     /* ระบบประกาศและแจ้งเตือน (LINE + อีเมล) — วางลิงก์ Web app ของ Google Apps Script
@@ -1420,7 +1423,8 @@ class Component extends DCLogic {
     teachPdf2: 'uploads/term2-schedule-v3.pdf',
     teachTablePdf2: 'uploads/teaching-table-2-69.pdf',
     examPdf: 'uploads/files-1788600157031-p1a2.pdf',
-    examPdf2: 'uploads/exam-schedule-2-69-draft.pdf',
+    examPdf2: 'uploads/exam-schedule-2-69.pdf',
+    examDetailPdf2: 'uploads/exam-schedule-2-69-detail.pdf',
     planPdf: 'uploads/28_6_1774499283.pdf',
     mappingPdf: 'uploads/plo69-1.pdf',
     descPdf: 'uploads/course-desc-69.pdf',
@@ -1917,10 +1921,10 @@ class Component extends DCLogic {
       { start: '2026-10-03', title: { th: 'สอบนอกตาราง 30520664 Deter Bac', en: 'Off-schedule exam 30520664 Deter Bac' }, kind: 'exam' },
       { start: '2026-11-01', title: { th: 'สอบ 30211369 แคลคูลัส (ปี 1) — วันอาทิตย์', en: 'Exam 30211369 Calculus (Y1) — Sunday' }, kind: 'exam' },
       { start: '2026-11-02', end: '2026-11-06', title: { th: 'สอบปลายภาค 1/2569', en: 'Final examinations 1/2026' }, kind: 'exam' },
-      { start: '2027-01-25', end: '2027-01-29', title: { th: 'สอบกลางภาค 2/2569 (ร่าง)', en: 'Midterm examinations 2/2026 (draft)' }, kind: 'exam' },
-      { start: '2027-03-04', title: { th: 'สอบกลางภาค 30510166 จุลชีววิทยาและปรสิตวิทยา (EP)', en: 'Midterm 30510166 Microbiology & Parasitology (EP)' }, kind: 'exam' },
-      { start: '2027-03-29', end: '2027-04-02', title: { th: 'สอบปลายภาค 2/2569 (ร่าง)', en: 'Final examinations 2/2026 (draft)' }, kind: 'exam' },
-      { start: '2027-05-13', title: { th: 'สอบปลายภาค 30510166 จุลชีววิทยาและปรสิตวิทยา (EP)', en: 'Final 30510166 Microbiology & Parasitology (EP)' }, kind: 'exam' }
+      { start: '2027-01-25', end: '2027-01-29', title: { th: 'สอบกลางภาค 2/2569', en: 'Midterm examinations 2/2026' }, kind: 'exam' },
+      { start: '2027-02-25', title: { th: 'สอบกลางภาค 30510166 จุลชีววิทยาและปรสิตวิทยา (EP)', en: 'Midterm 30510166 Microbiology & Parasitology (EP)' }, kind: 'exam' },
+      { start: '2027-03-29', end: '2027-04-02', title: { th: 'สอบปลายภาค 2/2569', en: 'Final examinations 2/2026' }, kind: 'exam' },
+      { start: '2027-05-06', title: { th: 'สอบปลายภาค 30510166 จุลชีววิทยาและปรสิตวิทยา (EP)', en: 'Final 30510166 Microbiology & Parasitology (EP)' }, kind: 'exam' }
     ],
 
     /* รายวิชา / ตารางสอน
@@ -2075,82 +2079,96 @@ class Component extends DCLogic {
        1 ช่องใน cells = 1 วัน · หลายวิชาในวันเดียวคั่นด้วย ;
        1 วิชา = 'เวลา|รหัส ชื่อวิชา|ห้อง ผู้คุมสอบ' */
     exams: [
-      { term: 2, title: { th: 'สอบกลางภาค 2/2569 (ร่าง)', en: 'Midterm examinations 2/2026 (draft)' },
+      { term: 2, title: { th: 'สอบกลางภาค 2/2569', en: 'Midterm examinations 2/2026' },
         dates: ['2027-01-25', '2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29'],
         days: [ { dow: 'จันทร์', date: '25 ม.ค. 70' }, { dow: 'อังคาร', date: '26 ม.ค. 70' }, { dow: 'พุธ', date: '27 ม.ค. 70' }, { dow: 'พฤหัส', date: '28 ม.ค. 70' }, { dow: 'ศุกร์', date: '29 ม.ค. 70' } ],
-        note: { th: 'ร่างตารางสอบ (ข้อมูล ณ 26 ต.ค. 2569) — ห้องสอบและผู้คุมสอบจะแจ้งภายหลัง', en: 'Draft (as of 26 Oct 2026) — rooms and invigilators to be announced.' },
+        note: { th: 'ข้อมูล ณ 15 ธ.ค. 2569 · วิชาบริการ 30510269/30520464 แยกห้องสอบตามกลุ่มปฏิบัติการ', en: 'As of 15 Dec 2026 · Service courses 30510269/30520464 are seated by lab group.' },
         rows: [
           { year: 'ปี 1', cells: [
             '09.00–12.00|30310169 เคมี|;13.00–16.00|30310264 ปฏิบัติการเคมี|',
-            '10.00–12.00|30510264 จุลชีววิทยาเบื้องต้น (เก็บตก)|;17.20–19.20|89520369 การคิดเชิงระบบฯ|',
-            '08.00–10.00|89520169 การคิดแก้ปัญหาฯ|;13.00–15.00|30510769 จริยธรรมนักวิทยาศาสตร์|;17.20–19.20|89520269 ทักษะดิจิทัลฯ|',
-            '10.10–12.10|89540269 พื้นฐานการลงทุนฯ|;13.00–15.00|30510669 Deter Bac|',
+            '10.00–12.00|30510264 จุลชีววิทยาเบื้องต้น (เก็บตก)|CL202 สุดสายชล/อภิรักษ์;17.20–19.20|89520369 การคิดเชิงระบบฯ|',
+            '08.00–10.00|89520169 การคิดแก้ปัญหาฯ|;13.00–15.00|30510769 จริยธรรมสำหรับนักวิทยาศาสตร์|BS4103 สุดสายชล/อุมาพร;17.20–19.20|89520269 ทักษะดิจิทัลฯ|',
+            '10.10–12.10|89540269 พื้นฐานการลงทุนฯ|;13.00–15.00|30510669 Deter Bac|BS4103 อภิรักษ์/คเณศ',
             '10.10–12.10|89540169 การบริหารการเงินฯ|;17.20–19.20|89540369 ภาวะผู้นำฯ|'
           ] },
           { year: 'ปี 2', cells: [
             '09.00–12.00|31620164 ชีวเคมีทั่วไป|;13.00–15.00|31622164 ปฏิบัติการชีวเคมีทั่วไป|',
-            '10.00–12.00|30510269, 30520464 จุลชีววิทยาทั่วไป (วิชาบริการ)|;13.00–15.00|30510369, 30520564 ปฏิบัติการจุลชีววิทยาทั่วไป (วิชาบริการ)|;15.10–17.10|30520864 ราวิทยา|',
+            '15.10–17.10|30520864 ราวิทยา|CL201 อนุเทพ/ปุญญิศา',
             '09.00–12.00|30627064 พันธุศาสตร์|;15.10–17.10|89510564 การบริหารสุขภาวะฯ|',
-            '09.00–12.00|30627164 ปฏิบัติการพันธุศาสตร์|;13.00–15.00|30523164 จุลชีววิทยาทางอาหาร|',
-            '09.00–12.00|30521264 Basic Tech|'
+            '09.00–12.00|30627164 ปฏิบัติการพันธุศาสตร์|;13.00–15.00|30523164 จุลชีววิทยาทางอาหาร|QS1-4002 ปริยา/นิสา',
+            '09.00–12.00|30521264 Basic Tech|BS4103 สุดารัตน์/กฤตยพงษ์ (01-02) · BS4105 อภิรักษ์/พัชรนันท์ (03-04)'
           ] },
           { year: 'ปี 3', cells: [
             '10.00–12.00|66833264 แผนธุรกิจฯ|;13.00–15.00|31137064 การบริหารคุณภาพฯ|',
-            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|',
-            '08.00–10.00|30530964 สรีรวิทยา|;13.00–15.00|30534464 จุลฯ แอลกอฮอล์|',
-            '10.10–12.10|30532364 ไวรัสวิทยา|;13.00–15.00|30535464 ชีวภัณฑ์ฯ|',
-            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|;15.10–17.10|30546564 จุลฯ น้ำเสีย|'
+            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|CL202 สุดสายชล/อภิรักษ์',
+            '08.00–10.00|30530964 สรีรวิทยา|QS1-4001 สุดสายชล/พัชรนันท์;13.00–15.00|30534464 จุลฯ แอลกอฮอล์|BS4101 ปุญญิศา',
+            '10.10–12.10|30532364 ไวรัสวิทยา|QS1-4001 อุมาพร/วิมลรัตน์;13.00–15.00|30535464 ชีวภัณฑ์ฯ|BS4102 อนุเทพ',
+            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|BS4101 คเณศ/วิมลรัตน์;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|BS4102 อุมาพร/ประภารัตน์;15.10–17.10|30546564 จุลฯ น้ำเสีย|BS4104 กฤตยพงษ์/เกศวลี'
           ] },
           { year: 'ปี 4', cells: [
             '',
-            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|',
+            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|CL202 สุดสายชล/อภิรักษ์',
+            '13.00–15.00|30544864 จุลฯ พลังงานทางเลือก|BS4102 พัชรนันท์',
+            '13.00–15.00|30535464 ชีวภัณฑ์ฯ|BS4102 อนุเทพ',
+            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|BS4101 คเณศ/วิมลรัตน์;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|BS4102 อุมาพร/ประภารัตน์;15.10–17.10|30546564 จุลฯ น้ำเสีย|BS4104 กฤตยพงษ์/เกศวลี'
+          ] },
+          { year: 'บริการ', cells: [
             '',
-            '13.00–15.00|30535464 ชีวภัณฑ์ฯ|',
-            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|;13.00–15.00|30544864 จุลฯ พลังงานทางเลือก|'
+            '10.00–12.00|30510269, 30520464 จุลชีววิทยาทั่วไป|QS1-1002 พัชรนันท์/สุพัตรา (30510269 G.1-3) · QS1-2002 อุมาพร/วิมลรัตน์ (30510269 G.4-6) · QS1-4002 ปริยา/นิสา (30520464 G.1-5) · QS1-3002 สุดารัตน์/กฤตยพงษ์ (G.6-8) · QS1-5002 คเณศ/พงศ์พันธ์ (G.9-13) · CL201 อนุเทพ/ปุญญิศา (G.14-17) · CL202 สุดสายชล/อภิรักษ์ (G.18 และผู้ไม่ได้เรียนปฏิบัติการ);13.00–15.00|30510369, 30520564 ปฏิบัติการจุลชีววิทยาทั่วไป|ห้องและผู้คุมสอบตามกลุ่มปฏิบัติการ (เหมือนภาคบรรยาย)',
+            '',
+            '',
+            ''
           ] }
         ] },
 
-      { term: 2, title: { th: 'สอบปลายภาค 2/2569 (ร่าง)', en: 'Final examinations 2/2026 (draft)' },
+      { term: 2, title: { th: 'สอบปลายภาค 2/2569', en: 'Final examinations 2/2026' },
         dates: ['2027-03-29', '2027-03-30', '2027-03-31', '2027-04-01', '2027-04-02'],
         days: [ { dow: 'จันทร์', date: '29 มี.ค. 70' }, { dow: 'อังคาร', date: '30 มี.ค. 70' }, { dow: 'พุธ', date: '31 มี.ค. 70' }, { dow: 'พฤหัส', date: '1 เม.ย. 70' }, { dow: 'ศุกร์', date: '2 เม.ย. 70' } ],
-        note: { th: 'ร่างตารางสอบ (ข้อมูล ณ 26 ต.ค. 2569) — ห้องสอบและผู้คุมสอบจะแจ้งภายหลัง', en: 'Draft (as of 26 Oct 2026) — rooms and invigilators to be announced.' },
+        note: { th: 'ข้อมูล ณ 15 ธ.ค. 2569 · วิชาบริการ 30510269/30520464 แยกห้องสอบตามกลุ่มปฏิบัติการ', en: 'As of 15 Dec 2026 · Service courses 30510269/30520464 are seated by lab group.' },
         rows: [
           { year: 'ปี 1', cells: [
             '09.00–12.00|30310169 เคมี|;13.00–16.00|30310264 ปฏิบัติการเคมี|',
-            '10.00–12.00|30510264 จุลชีววิทยาเบื้องต้น (เก็บตก)|;17.20–19.20|89520369 การคิดเชิงระบบฯ|',
-            '08.00–10.00|89520169 การคิดแก้ปัญหาฯ|;13.00–15.00|30510769 จริยธรรมนักวิทยาศาสตร์|;17.20–19.20|89520269 ทักษะดิจิทัลฯ|',
-            '10.10–12.10|89540269 พื้นฐานการลงทุนฯ|;13.00–15.00|30510669 Deter Bac|',
+            '10.00–12.00|30510264 จุลชีววิทยาเบื้องต้น (เก็บตก)|CL202 สุดสายชล/อภิรักษ์;17.20–19.20|89520369 การคิดเชิงระบบฯ|',
+            '08.00–10.00|89520169 การคิดแก้ปัญหาฯ|;13.00–15.00|30510769 จริยธรรมสำหรับนักวิทยาศาสตร์|BS4103 สุดสายชล/วิมลรัตน์;17.20–19.20|89520269 ทักษะดิจิทัลฯ|',
+            '10.10–12.10|89540269 พื้นฐานการลงทุนฯ|;13.00–15.00|30510669 Deter Bac|BS4103 อภิรักษ์/คเณศ',
             '10.10–12.10|89540169 การบริหารการเงินฯ|;17.20–19.20|89540369 ภาวะผู้นำฯ|'
           ] },
           { year: 'ปี 2', cells: [
             '09.00–12.00|31620164 ชีวเคมีทั่วไป|;13.00–15.00|31622164 ปฏิบัติการชีวเคมีทั่วไป|',
-            '10.00–12.00|30510269, 30520464 จุลชีววิทยาทั่วไป (วิชาบริการ)|;13.00–15.00|30510369, 30520564 ปฏิบัติการจุลชีววิทยาทั่วไป (วิชาบริการ)|;15.10–17.10|30520864 ราวิทยา|',
+            '15.10–17.10|30520864 ราวิทยา|CL201 อนุเทพ/ปุญญิศา',
             '09.00–12.00|30627064 พันธุศาสตร์|;15.10–17.10|89510564 การบริหารสุขภาวะฯ|',
-            '09.00–12.00|30627164 ปฏิบัติการพันธุศาสตร์|;13.00–15.00|30523164 จุลชีววิทยาทางอาหาร|',
-            '09.00–12.00|30521264 Basic Tech|'
+            '09.00–12.00|30627164 ปฏิบัติการพันธุศาสตร์|;13.00–15.00|30523164 จุลชีววิทยาทางอาหาร|QS1-4002 ปริยา/นิสา',
+            '09.00–12.00|30521264 Basic Tech|BS4103 สุดารัตน์/กฤตยพงษ์ (01-02) · BS4105 อภิรักษ์/พัชรนันท์ (03-04)'
           ] },
           { year: 'ปี 3', cells: [
             '10.00–12.00|66833264 แผนธุรกิจฯ|;13.00–15.00|31137064 การบริหารคุณภาพฯ|',
-            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|',
-            '08.00–10.00|30530964 สรีรวิทยา|;13.00–15.00|30534464 จุลฯ แอลกอฮอล์|',
-            '10.10–12.10|30532364 ไวรัสวิทยา|;13.00–15.00|30535464 ชีวภัณฑ์ฯ|',
-            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|;15.10–17.10|30546564 จุลฯ น้ำเสีย|'
+            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|CL202 สุดสายชล/อภิรักษ์',
+            '08.00–10.00|30530964 สรีรวิทยา|QS1-4001 สุดสายชล/พัชรนันท์;13.00–15.00|30534464 จุลฯ แอลกอฮอล์|BS4101 ปุญญิศา',
+            '10.10–12.10|30532364 ไวรัสวิทยา|QS1-4001 อุมาพร/วิมลรัตน์;13.00–15.00|30535464 ชีวภัณฑ์ฯ|BS4102 อนุเทพ',
+            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|BS4101 คเณศ/วิมลรัตน์;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|BS4102 อุมาพร/ประภารัตน์;15.10–17.10|30546564 จุลฯ น้ำเสีย|BS4104 กฤตยพงษ์/เกศวลี'
           ] },
           { year: 'ปี 4', cells: [
             '',
-            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|',
+            '15.10–17.10|30544964 ผลิตภัณฑ์และนวัตกรรม|CL202 สุดสายชล/อภิรักษ์',
+            '13.00–15.00|30544864 จุลฯ พลังงานทางเลือก|BS4102 พัชรนันท์',
+            '13.00–15.00|30535464 ชีวภัณฑ์ฯ|BS4102 อนุเทพ',
+            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|BS4101 คเณศ/วิมลรัตน์;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|BS4102 อุมาพร/ประภารัตน์;15.10–17.10|30546564 จุลฯ น้ำเสีย|BS4104 กฤตยพงษ์/เกศวลี'
+          ] },
+          { year: 'บริการ', cells: [
             '',
-            '13.00–15.00|30535464 ชีวภัณฑ์ฯ|',
-            '10.10–12.10|30532564 แบคทีเรียวินิจฉัย|;13.00–15.00|30544764 จุลฯ เครื่องสำอาง|;13.00–15.00|30544864 จุลฯ พลังงานทางเลือก|'
+            '10.00–12.00|30510269, 30520464 จุลชีววิทยาทั่วไป|QS1-1002 พัชรนันท์/สุพัตรา (30510269 G.1-3) · QS1-2002 อุมาพร/วิมลรัตน์ (30510269 G.4-6) · QS1-4002 ปริยา/นิสา (30520464 G.1-5) · QS1-3002 สุดารัตน์/กฤตยพงษ์ (G.6-8) · QS1-5002 คเณศ/พงศ์พันธ์ (G.9-13) · CL201 อนุเทพ/ปุญญิศา (G.14-17) · CL202 สุดสายชล/อภิรักษ์ (G.18 และผู้ไม่ได้เรียนปฏิบัติการ);13.00–15.00|30510369, 30520564 ปฏิบัติการจุลชีววิทยาทั่วไป|ห้องและผู้คุมสอบตามกลุ่มปฏิบัติการ (เหมือนภาคบรรยาย)',
+            '',
+            '',
+            ''
           ] }
         ] },
 
       { term: 2, title: { th: 'สอบนอกตาราง 2/2569 — 30510166 จุลชีววิทยาและปรสิตวิทยา (EP)', en: 'Off-schedule exams 2/2026 — 30510166 Microbiology & Parasitology (EP)' },
-        dates: ['2027-03-04', '2027-05-13'],
-        days: [ { dow: 'พฤหัส (กลางภาค)', date: '4 มี.ค. 70' }, { dow: 'พฤหัส (ปลายภาค)', date: '13 พ.ค. 70' } ],
+        dates: ['2027-02-25', '2027-05-06'],
+        days: [ { dow: 'พฤหัส (กลางภาค)', date: '25 ก.พ. 70' }, { dow: 'พฤหัส (ปลายภาค)', date: '6 พ.ค. 70' } ],
         note: { th: 'หลักสูตรพยาบาลศาสตร์ (นานาชาติ) — เปิด-ปิดภาคเรียนแบบหลักสูตรนานาชาติ', en: 'International nursing programme — follows the international academic calendar.' },
         rows: [
-          { year: 'บริการ', cells: [ '10.00–12.00|30510166 Microbiology and Parasitology (Eng)|', '10.00–12.00|30510166 Microbiology and Parasitology (Eng)|' ] }
+          { year: 'บริการ', cells: [ '10.00–12.00|30510166 Microbiology and Parasitology (Eng)|BS4206 คเณศ/สุพัตรา', '10.00–12.00|30510166 Microbiology and Parasitology (Eng)|BS4206 คเณศ/สุพัตรา' ] }
         ] },
 
       { title: { th: 'สอบกลางภาค 1/2569', en: 'Midterm examinations 1/2026' },
@@ -2833,6 +2851,7 @@ class Component extends DCLogic {
       L, isTh: S.lang === 'th',
       termLabel: this.tx(S.term === 2 ? D.term2 : D.term),
       teachPdf: S.term === 2 ? D.teachPdf2 : D.teachPdf, examPdf: S.term === 2 ? (D.examPdf2 || D.examPdf) : D.examPdf,
+      hasExamDetail: S.term === 2 && !!D.examDetailPdf2, examDetailPdf: D.examDetailPdf2 || '', openExamDetailPdf: openUrl(D.examDetailPdf2), examDetailLabel: S.lang === 'th' ? 'ห้องสอบและผู้คุมสอบรายวิชา (PDF)' : 'Rooms and invigilators by course (PDF)',
       hasTeachTable: S.term === 2 && !!D.teachTablePdf2, teachTableLabel: S.lang === 'th' ? 'ตารางสอนภาควิชา (PDF)' : 'Department teaching table (PDF)', teachTablePdf: D.teachTablePdf2 || '', openTeachTablePdf: openUrl(D.teachTablePdf2),
       planPdf: D.planPdf, mappingPdf: D.mappingPdf, descPdf: D.descPdf,
       openTeachPdf: openUrl(S.term === 2 ? D.teachPdf2 : D.teachPdf), openExamPdf: openUrl(S.term === 2 ? (D.examPdf2 || D.examPdf) : D.examPdf),
@@ -3034,13 +3053,13 @@ class Component extends DCLogic {
       navCls: { news: S.page === 'news' ? 'nav-item is-active' : 'nav-item', home: S.page === 'home' || (S.page === 'course' && 'home' === 'courses') ? 'nav-item is-active' : 'nav-item', teach: S.page === 'teach' || (S.page === 'course' && 'teach' === 'courses') ? 'nav-item is-active' : 'nav-item', exam: S.page === 'exam' || (S.page === 'course' && 'exam' === 'courses') ? 'nav-item is-active' : 'nav-item', cal: S.page === 'cal' || (S.page === 'course' && 'cal' === 'courses') ? 'nav-item is-active' : 'nav-item', links: S.page === 'links' || (S.page === 'course' && 'links' === 'courses') ? 'nav-item is-active' : 'nav-item', docs: S.page === 'docs' || (S.page === 'course' && 'docs' === 'courses') ? 'nav-item is-active' : 'nav-item', courses: S.page === 'courses' || (S.page === 'course' && 'courses' === 'courses') ? 'nav-item is-active' : 'nav-item', curr: S.page === 'curr' || (S.page === 'course' && 'curr' === 'courses') ? 'nav-item is-active' : 'nav-item', contact: S.page === 'contact' || (S.page === 'course' && 'contact' === 'courses') ? 'nav-item is-active' : 'nav-item' },
       navCur: { news: S.page === 'news' ? 'page' : undefined, home: S.page === 'home' ? 'page' : undefined, teach: S.page === 'teach' ? 'page' : undefined, exam: S.page === 'exam' ? 'page' : undefined, cal: S.page === 'cal' ? 'page' : undefined, links: S.page === 'links' ? 'page' : undefined, docs: S.page === 'docs' ? 'page' : undefined, courses: S.page === 'courses' ? 'page' : undefined, curr: S.page === 'curr' ? 'page' : undefined, contact: S.page === 'contact' ? 'page' : undefined },
       newsItems: annList.filter(a => a.daysLeft === null || a.daysLeft >= 0).length ? annList.filter(a => a.daysLeft === null || a.daysLeft >= 0).slice(0, 4).map(a => ({ title: a.title, date: this.fmtRange({ start: a.date }), go: this.go('news') })) : (S.lang === 'th' ? [
-        { title: 'ร่างตารางสอบกลางภาคและปลายภาค ภาคการศึกษาที่ 2/2569', date: '26 ต.ค. 2569', go: this.go('exam') },
+        { title: 'ตารางสอบกลางภาคและปลายภาค ภาคการศึกษาที่ 2/2569 (ห้องสอบและผู้คุมสอบ)', date: '15 ธ.ค. 2569', go: this.go('exam') },
         { title: 'ประกาศตารางเรียน ภาคปลาย ปีการศึกษา 2569', date: 'ต.ค. 2569', go: this.go('teach') },
-        { title: 'สอบ 30510166 จุลชีววิทยาและปรสิตวิทยา (EP) 4 มี.ค. และ 13 พ.ค. 2570', date: '26 ต.ค. 2569', go: this.go('exam') }
+        { title: 'สอบ 30510166 จุลชีววิทยาและปรสิตวิทยา (EP) 25 ก.พ. และ 6 พ.ค. 2570 ห้อง BS4206', date: '15 ธ.ค. 2569', go: this.go('exam') }
       ] : [
-        { title: 'Draft midterm and final exam schedule, Semester 2/2026', date: '26 Oct 2026', go: this.go('exam') },
+        { title: 'Midterm and final exam schedule, Semester 2/2026 (rooms and invigilators)', date: '15 Dec 2026', go: this.go('exam') },
         { title: 'Class schedule announced for Semester 2/2026', date: 'Oct 2026', go: this.go('teach') },
-        { title: '30510166 Microbiology & Parasitology (EP) exams: 4 Mar and 13 May 2027', date: '26 Oct 2026', go: this.go('exam') }
+        { title: '30510166 Microbiology & Parasitology (EP) exams: 25 Feb and 6 May 2027, BS4206', date: '15 Dec 2026', go: this.go('exam') }
       ]),
       hintTeach: this.tx(S.term === 2 ? D.term2 : D.term),
       hintExam: S.lang === 'th' ? 'กลางภาค · ปลายภาค · นอกตาราง' : 'Midterm · final · off-schedule',
